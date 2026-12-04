@@ -156,8 +156,8 @@ header.topo{background:#fff;color:var(--tinta);padding:9px 18px 0;display:flex;a
 /* editores de modelo/estilo: formulário à esquerda, prévia fixa à direita */
 .modal.ed{max-width:1220px;display:grid;grid-template-columns:minmax(0,1fr) 410px;column-gap:26px;align-items:start}
 .modal.ed > *{grid-column:1;min-width:0}
-.modal.ed > .previa-ed{grid-column:2;grid-row:1 / span 80;position:sticky;top:12px;margin:34px 0 0;align-self:start}
-@media (max-width:1000px){.modal.ed{display:block}.modal.ed > .previa-ed{position:sticky;top:0;margin:10px 0 14px}.modal .fechar{position:static;float:right}}
+.modal.ed > .previa-ed{grid-column:2;grid-row:1 / span 80;position:sticky;top:12px;margin:34px 0 0;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:1000px){.modal.ed{display:flex;flex-direction:column}.modal.ed > .previa-ed{order:-1;position:sticky;top:-24px;z-index:10;margin:0 0 10px;max-height:44vh;overflow:auto;grid-row:auto}.modal.ed .abas{position:static}.modal.ed > .ed-col{width:100%;min-width:0;max-width:100%}.seg button{white-space:normal;line-height:1.15}.abas button{padding:10px 10px;font-size:13px}.modal .fechar{position:absolute;top:10px;right:10px;z-index:11}.modal.ed .pv-dica{display:none}.ed-topo{padding-right:0}}
 .toast{position:fixed;right:18px;bottom:18px;max-width:340px;background:var(--marinho);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(26,47,92,.35);z-index:80;transition:opacity .5s}
 .toast.some{opacity:0}
 .ovtag{font-size:11px;font-weight:600;margin-left:8px;color:var(--cinza)}
@@ -169,6 +169,70 @@ header.topo{background:#fff;color:var(--tinta);padding:9px 18px 0;display:flex;a
 .modal .fechar{float:right;border:none;background:var(--fundo);border-radius:8px;width:34px;height:34px;font-size:18px;font-weight:800}
 .sub-sec{border-top:1px solid var(--linha);margin-top:14px;padding-top:12px}
 .sub-sec h3{font-size:14px;color:var(--roxo)}
+/* ===================== EDITOR DE MODELO (novo) ===================== */
+.hidden.oculto,.oculto{display:none!important}
+.modal.ed .ed-col{grid-column:1;min-width:0}
+.ed-topo{display:flex;flex-direction:column;gap:6px;margin:0 0 6px;padding-right:44px}
+.ed-topo .sup{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo);font-weight:800}
+.nome-edit{display:flex;align-items:center;gap:10px;border:2px solid transparent;border-radius:14px;padding:2px 14px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,var(--azul),var(--roxo),var(--magenta)) border-box;box-shadow:0 2px 12px rgba(123,47,247,.12)}
+.nome-edit:focus-within{box-shadow:0 0 0 4px rgba(123,47,247,.2)}
+.nome-edit .ico{font-size:18px;color:var(--roxo)}
+.nome-edit input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:var(--display);font-size:22px;font-weight:700;color:var(--marinho);padding:10px 0}
+.ed-topo .dica{font-size:12px;color:var(--cinza)}
+.abas{display:flex;gap:6px;margin:0;padding-top:18px;border-bottom:2px solid var(--linha);position:sticky;top:-24px;background:#fff;z-index:8}
+.abas button{border:0;background:transparent;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;font-size:14px;color:var(--cinza);display:flex;gap:7px;align-items:center;margin-bottom:-2px;border-bottom:3px solid transparent}
+.abas button:hover{color:var(--marinho);background:#f4f7fb}
+.abas button.on{color:var(--roxo);border-bottom-color:var(--roxo);background:#faf6ff}
+.aba-painel{display:none}.aba-painel.ativo{display:block}
+.bloco{background:#fff;border:1.5px solid var(--linha);border-radius:16px;padding:14px 16px 6px;margin-top:14px;box-shadow:0 2px 8px rgba(31,39,64,.05)}
+.bloco>h3{margin:0 0 10px;font-size:15px;color:var(--marinho)}
+.bloco .campo{margin-bottom:14px}
+.campo .dica{font-size:12px;color:var(--cinza);margin-top:5px;line-height:1.35}
+.seg{display:flex;background:#eef2f8;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font-weight:700;font-size:13px;color:#4c5870;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.6)}
+.seg button.on{background:#fff;color:var(--roxo);box-shadow:0 1px 5px rgba(31,39,64,.2)}
+.campo.proprio .seg{box-shadow:0 0 0 2px var(--lilas)}
+.slin{display:flex;align-items:center;gap:12px}
+.slin input[type=range]{flex:1;min-width:0;accent-color:var(--roxo);height:26px}
+.slin .nm{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.campo .slin .nm input[type=number]{width:74px;padding:7px 8px;text-align:right}
+.slin i{font-style:normal;font-size:12px;color:var(--cinza);min-width:20px}
+.campo input[type=color]{width:100%;height:42px;padding:3px;border:1.5px solid var(--linha);border-radius:10px;background:#fff;cursor:pointer}
+.imgrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.imgrow .col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.thumb{width:84px;height:84px;border-radius:14px;border:2px dashed #c7d0e0;background:conic-gradient(#f3f5fa 25%,#fff 0 50%,#f3f5fa 0 75%,#fff 0) 0 0/14px 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:var(--cinza);text-align:center}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid var(--linha);font-weight:700;font-size:13px;color:#4c5870;background:#fff}
+.chip input:checked+span{background:linear-gradient(100deg,var(--azul),var(--roxo));color:#fff;border-color:transparent}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(123,47,247,.3)}
+.bloco.semimg .sec-ctl{opacity:.45;pointer-events:none}
+details.mais{margin:0 0 12px}
+details.mais summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--roxo);padding:4px 0}
+.faixa-lap{margin-top:12px;padding:10px 14px;border-radius:12px;background:#fff6e3;border:1.5px solid #ffd98a;color:#7a5200;font-size:13px;font-weight:600}
+.ed-rodape{position:sticky;bottom:-24px;z-index:9;display:flex;gap:10px;align-items:center;justify-content:flex-end;background:#fff;padding:12px 0 30px;margin-top:18px;border-top:1px solid var(--linha);box-shadow:0 -10px 14px -8px rgba(31,39,64,.12)}
+.ed-rodape .st{margin-right:auto;font-size:13px;font-weight:700;color:var(--cinza)}
+.ed-rodape .st.sujo{color:var(--alerta)}
+/* prévia: alvo + arraste */
+.previa-ed .alvo-seg{margin-bottom:10px}
+.previa-ed .pv-area{overflow:visible;padding:26px 16px;gap:30px}
+.previa-ed .pv-cx{overflow:visible}
+.pv-rot{font-size:12px;font-weight:700;color:#5a6474;cursor:pointer;padding:3px 12px;border-radius:999px;align-self:flex-start;background:#dfe5f0}
+.pv-rot.sel{background:var(--roxo);color:#fff}
+.pv-cx.sel{outline:2px solid var(--roxo);outline-offset:6px;border-radius:8px}
+.pv-h{position:absolute;z-index:6;border:1.5px dashed transparent;cursor:grab;touch-action:none;border-radius:4px}
+.pv-h:hover,.pv-h.on{border-color:var(--roxo);background:rgba(123,47,247,.08)}
+.pv-h.txt{z-index:5}
+.pv-h .al{position:absolute;right:-7px;bottom:-7px;width:13px;height:13px;border-radius:50%;background:var(--roxo);border:2px solid #fff;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.35);opacity:0}
+.pv-h:hover .al{opacity:1}
+.pv-dica{font-size:12px;color:var(--cinza);margin-top:8px;line-height:1.4}
+.pv-aviso-fig{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff1f1;border:1.5px solid #f2b8b8;color:#8a1f1f;font-size:12.5px}
+.pv-item{display:flex;flex-direction:column;gap:8px;align-items:center}
+
 
 /* ---- Ajuda ---- */
 .doc{max-width:860px}
@@ -595,7 +659,18 @@ function dbPadrao(){
   p.ajustes.B.padraoVistos=p.modelos.map(m=>m.id);   // modelos padrão já entregues a este navegador
   return p;
 }
-function carregarDB(){
+/* ---------- IndexedDB (modo editor): sem o limite de ~5 MB do localStorage ---------- */
+const IDB_NOME='compare_etiquetas_db', IDB_STORE='kv';
+function idbAbrir(){ return new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error('sem IndexedDB'));
+  const r=indexedDB.open(IDB_NOME,1); r.onupgradeneeded=()=>r.result.createObjectStore(IDB_STORE);
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); r.onblocked=()=>rej(new Error('bloqueado')); }); }
+async function idbLer(k){ const db=await idbAbrir(); return new Promise((res,rej)=>{
+  const q=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(k); q.onsuccess=()=>{ db.close(); res(q.result); }; q.onerror=()=>{ db.close(); rej(q.error); }; }); }
+async function idbGravar(k,v){ const db=await idbAbrir(); return new Promise((res,rej)=>{
+  const tx=db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(v,k);
+  tx.oncomplete=()=>{ db.close(); res(); }; tx.onerror=()=>{ db.close(); rej(tx.error); }; tx.onabort=()=>{ db.close(); rej(tx.error||new Error('abortado')); }; }); }
+let _legadoLS=false;
+async function carregarDB(){
   if(!MODO_EDITOR){
     /* visitante: o catálogo publicado (embutido) sempre vale; só os ajustes de impressora são locais */
     DB = dbPadrao();
@@ -606,11 +681,22 @@ function carregarDB(){
     migrar(); _modelosNovos=[];
     return;
   }
-  try{
-    const raw = localStorage.getItem(LS_KEY);
-    if(raw){ DB = JSON.parse(raw); migrar(); return; }
-  }catch(e){ console.warn('LS falhou',e); }
-  DB = dbPadrao(); salvarDB();
+  let salvo=null, salvoEm=0;
+  try{ const rec=await idbLer('db'); if(rec&&rec.db){ salvo=rec.db; salvoEm=rec.salvoEm||0; } }catch(e){ console.warn('IDB falhou',e); }
+  if(!salvo){   /* versão antiga: cadastros no localStorage -> migra para o IndexedDB */
+    try{ const raw=localStorage.getItem(LS_KEY); if(raw){ salvo=JSON.parse(raw); _legadoLS=true; } }catch(e){ console.warn('LS falhou',e); }
+  }
+  if(!salvo){ DB=dbPadrao(); salvarDB(); return; }
+  DB=salvo; migrar();
+  const pubEm=CATALOGO_EM?Date.parse(CATALOGO_EM):0;
+  if(pubEm && pubEm>salvoEm && catalogoDe(DB)!==catalogoDe(dbPadrao())){
+    const usarPub=confirm('O catálogo publicado no site ('+fmtData(CATALOGO_EM)+') é diferente do que está salvo neste navegador'+(salvoEm?' ('+fmtData(new Date(salvoEm).toISOString())+')':'')+'.\n\n'+
+      'OK = usar o catálogo PUBLICADO (escolha isto se você acabou de publicar o index.html).\n'+
+      'Cancelar = manter o que está salvo neste navegador.');
+    if(usarPub){ DB=dbPadrao(); migrar(); }
+  }
+  salvarDB();
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 }
 function migrar(){
   const p = dbPadrao();
@@ -644,6 +730,7 @@ function toast(txt){
 function ajustesSemMeta(aj){
   const a=JSON.parse(JSON.stringify(aj)); if(a.B){ delete a.B.padraoVistos; delete a.B.semeado; } return a;
 }
+let _gravando=false,_pendente=false,_avisouErro=false;
 function salvarDB(){
   if(!MODO_EDITOR){
     try{
@@ -653,14 +740,28 @@ function salvarDB(){
     }catch(e){ console.warn(e); }
     atualizarArmazenamento(); return;
   }
-  try{
-    localStorage.setItem(LS_KEY, JSON.stringify(DB));
-    atualizarArmazenamento();
-    if(typeof atualizarModoUI==='function') atualizarModoUI();
-  }catch(e){
-    alert('Não foi possível salvar: o armazenamento do navegador está cheio (~5 MB).\n'+
-          'Reduza o número/tamanho das imagens de modelos ou exporte um backup e limpe cadastros antigos.');
+  _pendente=true;
+  if(!_gravando){
+    _gravando=true;
+    (async()=>{
+      while(_pendente){
+        _pendente=false;
+        try{
+          await idbGravar('db',{salvoEm:Date.now(),db:DB});
+          if(_legadoLS){ _legadoLS=false; try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+          _avisouErro=false;
+        }catch(e){
+          console.warn('gravar',e);
+          if(!_avisouErro){ _avisouErro=true;
+            alert('Não foi possível salvar neste navegador ('+(e&&e.message||'erro')+').\n'+
+                  'Isso acontece em janela anônima ou com o armazenamento do site bloqueado/cheio. Exporte um backup em Administração para não perder o trabalho.'); }
+        }
+      }
+      _gravando=false;
+    })();
   }
+  atualizarArmazenamento();
+  if(typeof atualizarModoUI==='function') atualizarModoUI();
 }
 function tamanhoDB(){ try{ return new Blob([JSON.stringify(DB)]).size; }catch(e){ return 0; } }
 
@@ -1051,38 +1152,66 @@ async function precarregarBoxes(){ for(const m of (DB&&DB.modelos)||[]){ if(m.im
 function mergeAj(mod,tipo){ return (tipo==='lapis'&&mod&&mod.lapisAj)?Object.assign({},mod,mod.lapisAj):mod; }
 function geoB(mod,tipo,Lw,Lh,turma){
   mod=mergeAj(mod,tipo);
+  const nv=(v,d)=>(v!=null&&isFinite(+v))?+v:d;
+  const prinOn=!!(mod.imgPrin&&mod.prinOn!==false);
   const temSec=!!(mod.imgSec&&mod.secIn&&mod.secIn[tipo]);
-  const prinW=mod.imgPrin?Math.min(mod.prinW||26,Lw*0.5):0;
-  const secW=temSec?Math.min(mod.secW||14,Lw*0.3):0;
+  const eP=Math.max(0.1,nv(mod.prinEsc,100)/100), eS=Math.max(0.1,nv(mod.secEsc,100)/100);   // tamanho das imagens (100% = padrão antigo)
+  const prinW=prinOn?Math.min(mod.prinW||26,Lw*0.5)*eP:0, prinH=(Lh-1)*eP;
+  const secW=temSec?Math.min(mod.secW||14,Lw*0.3)*eS:0, secH=Lh*0.72*eS;
   const px=(mod.padX!=null&&isFinite(+mod.padX))?Math.max(0,+mod.padX):0.8;
   const py=(mod.padY!=null&&isFinite(+mod.padY))?Math.max(0,+mod.padY):0.5;
-  const dir=(mod.prinPos==='dir');
-  const af=(mod.afastaImg!=null&&isFinite(+mod.afastaImg))?+mod.afastaImg:0;   // ajuste manual do espaço imagem↔nome (mm, pode ser negativo)
-  const dx=(mod.txtDx!=null&&isFinite(+mod.txtDx))?+mod.txtDx:0;                // deslocamento manual do texto (mm, + = direita)
-  let leftRes = dir ? px : (prinW?prinW+0.2+px+af:px);
-  let rightRes = (temSec?secW+0.2+px:0) + (dir?(prinW?prinW+0.2+px+af:px):px);
+  const dir=(mod.prinPos==='dir'), secDir=(mod.secPos!=='esq');
+  const af=nv(mod.afastaImg,0);   // ajuste manual do espaço imagem↔nome (mm, pode ser negativo)
+  const dx=nv(mod.txtDx,0);       // deslocamento manual do texto (mm, + = direita)
+  const resP=prinW?prinW+0.2+px+af:0, resS=temSec?secW+0.2+px:0;
+  let leftRes  = ((!dir&&prinW)?resP:px) + ((temSec&&!secDir)?resS:0);
+  let rightRes = ((dir&&prinW)?resP:px)  + ((temSec&&secDir)?resS:0);
   leftRes=Math.max(0,leftRes+dx); rightRes=Math.max(0,rightRes-dx);
-  let txtDy=(mod.txtDy!=null&&isFinite(+mod.txtDy))?+mod.txtDy:0;                // deslocamento vertical do texto (mm, + = baixo)
+  let txtDy=nv(mod.txtDy,0);      // deslocamento vertical do texto (mm, + = baixo)
   { const lim=Math.max(0,Lh/2-py-3); txtDy=Math.max(-lim,Math.min(lim,txtDy)); }   // limite: o texto sempre cabe dentro da etiqueta
-  let imgDx=(mod.prinDx!=null&&isFinite(+mod.prinDx))?+mod.prinDx:0;   // mover a imagem (mm, + = direita)
-  let imgDy=(mod.prinDy!=null&&isFinite(+mod.prinDy))?+mod.prinDy:0;   // mover a imagem (mm, + = baixo)
+  let imgDx=nv(mod.prinDx,0), imgDy=nv(mod.prinDy,0);   // mover a imagem (mm, + = direita / baixo)
+  let vis=null;   // área realmente ocupada pela figura (encaixe "contain" dentro da caixa)
   if(prinW){
     const box=_boxImg[mod.imgPrin];
     if(!box){   // ainda medindo a figura: não aproxima além do padrão e redesenha quando terminar
       if(af<0){ if(dir) rightRes+=-af; else leftRes+=-af; }
       medirBox(mod.imgPrin).then(()=>{ try{ gerar(); }catch(e){} try{ if(_pvRefresh) _pvRefresh(); }catch(e){} });
     } else {
-      const sc=Math.min(prinW/box.iw,(Lh-1)/box.ih), off=(prinW-box.iw*sc)/2, b0=dir?(Lw-0.6-prinW):0.6;
+      const sc=Math.min(prinW/box.iw,prinH/box.ih), off=(prinW-box.iw*sc)/2, b0=dir?(Lw-0.6-prinW):0.6;
       const cl0=b0+off+box.x0*sc, cr0=b0+off+(box.x1+1)*sc;
-      imgDx=Math.min(Math.max(imgDx,0.3-cl0), Lw-0.3-cr0);          // a figura nunca sai da etiqueta
+      const lo=0.3-cl0, hi=Lw-0.3-cr0;
+      imgDx = hi<lo ? (lo+hi)/2 : Math.min(Math.max(imgDx,lo),hi);   // a figura nunca sai da etiqueta (lado a lado)
       // trava: o texto nunca passa da borda visível da figura (+0,4 mm de folga)
       if(!dir) leftRes=Math.max(leftRes, cr0+imgDx+0.4);
       else rightRes=Math.max(rightRes, Lw-(cl0+imgDx)+0.4);
+      vis={w:box.iw*sc,h:box.ih*sc};
     }
   }
+  /* caixas das imagens (mm, coordenadas da etiqueta) */
+  let prim=null, sec=null;
+  if(prinW){
+    prim={x:(dir?(Lw-0.6-prinW):0.6)+imgDx, y:(Lh-prinH)/2+imgDy, w:prinW, h:prinH};
+    const vw=vis?vis.w:prinW, vh=vis?vis.h:prinH;
+    prim.vis={x:prim.x+(prinW-vw)/2, y:prim.y+(prinH-vh)/2, w:vw, h:vh};
+  }
+  if(temSec){
+    const sdx=nv(mod.secDx,0), sdy=nv(mod.secDy,0), junto=!!(prinW&&(dir===secDir));
+    let x = secDir ? (Lw-0.6-secW-(junto?prinW+0.3:0)) : (0.6+(junto?prinW+0.3:0));
+    x+=sdx;
+    sec={x, y:(Lh-secH)/2+sdy, w:secW, h:secH};
+    sec.vis={x:sec.x,y:sec.y,w:sec.w,h:sec.h};
+    if(sdx!==0){   // se o usuário aproximou a 2ª imagem do texto, o texto recua
+      if(secDir) rightRes=Math.max(rightRes, Lw-x+0.4); else leftRes=Math.max(leftRes, x+secW+0.4);
+    }
+  }
+  /* quanto a figura passa da borda da etiqueta (aviso na prévia; a imagem é desenhada mesmo assim) */
+  let sobra=0; const sobras={t:0,b:0,l:0,r:0};
+  for(const r of [prim&&prim.vis, sec&&sec.vis]){ if(!r) continue;
+    sobras.t=Math.max(sobras.t,-r.y); sobras.b=Math.max(sobras.b,r.y+r.h-Lh); sobras.l=Math.max(sobras.l,-r.x); sobras.r=Math.max(sobras.r,r.x+r.w-Lw); }
+  sobra=Math.max(sobras.t,sobras.b,sobras.l,sobras.r);
   const mostraT = !!turma && (tipo==='caderno' || !!mod.turmaLapis);
   const linhas = mostraT?2:1;
-  return {temSec,prinW,secW,leftRes,rightRes,py,mostraT,linhas,imgDx,imgDy,
+  return {temSec,prinW,secW,leftRes,rightRes,py,mostraT,linhas,imgDx,imgDy,prim,sec,sobra:sobra>0.5?sobra:0,sobras,
           availW:Math.max(2,Lw-leftRes-rightRes), availH:Math.max(2,Lh-2*py-2*Math.abs(txtDy))/linhas, txtDy};
 }
 function etiquetaB(nome,turma,mod,tipo,Lw,Lh,x,y,famNome,famTurma,opts){
@@ -1095,26 +1224,20 @@ function etiquetaB(nome,turma,mod,tipo,Lw,Lh,x,y,famNome,famTurma,opts){
   lab.style.borderRadius=(mod.raio||KIT.corner)+'mm';
   if(opts.contorno){ lab.style.background='transparent'; lab.style.border='0.2mm solid #888'; _lastLabel=lab; return false; }
   lab.style.background=bgCss(mod);
-  // imagens
-  const temSec = mod.imgSec && mod.secIn && mod.secIn[tipo];
-  const prinW = (mod.imgPrin?Math.min(mod.prinW||26,Lw*0.5):0);
-  const secW  = temSec ? Math.min(mod.secW||14, Lw*0.3) : 0;
-  if(mod.imgPrin){
-    const Gi=geoB(mod,tipo,Lw,Lh,turma);
+  // imagens (posições/tamanhos vêm de geoB: o mesmo cálculo serve ao PNG)
+  const G = geoB(mod,tipo,Lw,Lh,turma);
+  if(G.sobra) lab.style.overflow='visible';   // figura maior que a etiqueta: não corta na tela
+  if(G.prim){
     const im=document.createElement('img'); im.className='lbl-img'; im.src=mod.imgPrin;
-    im.style.height=(Lh-1)+'mm'; im.style.width=prinW+'mm';
-    im.style.top=`calc(50% + ${Gi.imgDy}mm)`; im.style.transform='translateY(-50%)';
-    if((mod.prinPos||'esq')==='esq') im.style.left=(0.6+Gi.imgDx)+'mm'; else im.style.right=(0.6-Gi.imgDx)+'mm';
+    im.style.left=G.prim.x+'mm'; im.style.top=G.prim.y+'mm'; im.style.width=G.prim.w+'mm'; im.style.height=G.prim.h+'mm';
     lab.appendChild(im);
   }
-  if(temSec){
+  if(G.sec){
     const im=document.createElement('img'); im.className='lbl-img'; im.src=mod.imgSec;
-    im.style.height=(Lh*0.72)+'mm'; im.style.width=secW+'mm';
-    im.style.top='50%'; im.style.transform='translateY(-50%)'; im.style.right='0.6mm';
+    im.style.left=G.sec.x+'mm'; im.style.top=G.sec.y+'mm'; im.style.width=G.sec.w+'mm'; im.style.height=G.sec.h+'mm';
     lab.appendChild(im);
   }
   // área de texto (considera as duas imagens — nome nunca sobrepõe)
-  const G = geoB(mod,tipo,Lw,Lh,turma);
   const leftRes = G.leftRes, rightRes = G.rightRes;
   const availW = mm(G.availW);
   const txtBox=document.createElement('div'); txtBox.className='lbl-txt';
@@ -1271,8 +1394,6 @@ async function exportarPNG(){
     } else g.fillStyle=M.bg1||'#fff';
     g.fill();
     // texto (imagens desenhadas depois, assíncrono)
-    const temSec=M.imgSec&&M.secIn&&M.secIn[tipo];
-    const prinW=(M.imgPrin?Math.min(M.prinW||26,Lw*0.5):0), secW=temSec?Math.min(M.secW||14,Lw*0.3):0;
     const G=geoB(M,tipo,Lw,Lh,turma); const leftRes=G.leftRes, rightRes=G.rightRes;
     const availW=G.availW*PXMM;
     const baseNome=(tipo==='caderno'?(M.tamNomeCad||9):(M.tamNomeLap||7.5));
@@ -1292,8 +1413,8 @@ async function exportarPNG(){
       g.fillText(nomeTxt, cx, cy);
     }
     // imagens
-    if(M.imgPrin) imgsPromises.push(drawImg(g,M.imgPrin, ((M.prinPos||'esq')==='esq'?x+(0.6+G.imgDx)*PXMM:x+w-(prinW+0.6-G.imgDx)*PXMM), y+(h-(Lh-1)*PXMM)/2+G.imgDy*PXMM, prinW*PXMM, (Lh-1)*PXMM));
-    if(temSec) imgsPromises.push(drawImg(g,M.imgSec, x+w-(secW+0.6)*PXMM, y+(h-(Lh*0.72)*PXMM)/2, secW*PXMM, (Lh*0.72)*PXMM));
+    if(G.prim) imgsPromises.push(drawImg(g,M.imgPrin, x+G.prim.x*PXMM, y+G.prim.y*PXMM, G.prim.w*PXMM, G.prim.h*PXMM));
+    if(G.sec) imgsPromises.push(drawImg(g,M.imgSec, x+G.sec.x*PXMM, y+G.sec.y*PXMM, G.sec.w*PXMM, G.sec.h*PXMM));
   }
   for(let r=0;r<C.rows;r++)for(let c=0;c<C.cols;c++) desenhaEtiqueta(nome,turma,'caderno',C.w,C.h, cadX+c*(C.w+d.gap), r*(C.h+d.gap));
   const lapX=(d.w-d.lapW)/2, lapY=d.cadH+d.gb;
@@ -1339,8 +1460,6 @@ function desenhaEtiquetaCanvas(g,imgsP,mod,nomeTxt,turma,tipo,Lw,Lh,xmm,ymm,famN
   roundRect(g,x,y,w,h,r);
   if(mod.bgTipo==='degrade'){const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,mod.bg1);gr.addColorStop(1,mod.bg2);g.fillStyle=gr;}else g.fillStyle=mod.bg1||'#fff';
   g.fill();
-  const temSec=mod.imgSec&&mod.secIn&&mod.secIn[tipo];
-  const prinW=(mod.imgPrin?Math.min(mod.prinW||26,Lw*0.5):0),secW=temSec?Math.min(mod.secW||14,Lw*0.3):0;
   const G=geoB(mod,tipo,Lw,Lh,turma), leftRes=G.leftRes, rightRes=G.rightRes;
   const availW=G.availW*PXMM;
   const baseNome=(tipo==='caderno'?(mod.tamNomeCad||9):(mod.tamNomeLap||7.5));
@@ -1355,8 +1474,8 @@ function desenhaEtiquetaCanvas(g,imgsP,mod,nomeTxt,turma,tipo,Lw,Lh,xmm,ymm,famN
     const ajt=ajustarFonte(turma,`'${famTurma}'`,availW,(mod.tamTurma||6)*1.2*PT300,(mod.tamTurma||6)*PT300,(mod.tamMin||5)*0.8*PT300,false,false);
     g.font=`400 ${ajt.px}px ${famCanvas(famTurma)}`; g.fillText(turma,cx,cy+ajt.px*0.72);
   }else g.fillText(nomeTxt,cx,cy);
-  if(mod.imgPrin)imgsP.push(drawImg(g,mod.imgPrin,((mod.prinPos||'esq')==='esq'?x+(0.6+G.imgDx)*PXMM:x+w-(prinW+0.6-G.imgDx)*PXMM),y+(h-(Lh-1)*PXMM)/2+G.imgDy*PXMM,prinW*PXMM,(Lh-1)*PXMM));
-  if(temSec)imgsP.push(drawImg(g,mod.imgSec,x+w-(secW+0.6)*PXMM,y+(h-(Lh*0.72)*PXMM)/2,secW*PXMM,(Lh*0.72)*PXMM));
+  if(G.prim)imgsP.push(drawImg(g,mod.imgPrin,x+G.prim.x*PXMM,y+G.prim.y*PXMM,G.prim.w*PXMM,G.prim.h*PXMM));
+  if(G.sec)imgsP.push(drawImg(g,mod.imgSec,x+G.sec.x*PXMM,y+G.sec.y*PXMM,G.sec.w*PXMM,G.sec.h*PXMM));
 }
 function exportarSVG(){
   const d=blocoDims(); const C=KIT.caderno,L=KIT.lapis;
@@ -1383,11 +1502,22 @@ function lerArquivo(file, como){ return new Promise((res,rej)=>{ const r=new Fil
 /* ============================================================
    MODAL
    ============================================================ */
-function mostrarModal(html){ $('#modal-conteudo').classList.remove('ed'); $('#modal-conteudo').innerHTML=`<button class="fechar" onclick="fecharModal()">×</button>`+html; $('#modal-bg').classList.remove('hidden'); }
-function mostrarModalEd(html){ mostrarModal(html); $('#modal-conteudo').classList.add('ed'); }   // editores: prévia na lateral
-function fecharModal(){ $('#modal-bg').classList.add('hidden'); $('#modal-conteudo').classList.remove('ed'); $('#modal-conteudo').innerHTML=''; }
-window.fecharModal=fecharModal;
-$('#modal-bg').onclick=e=>{ if(e.target.id==='modal-bg') fecharModal(); };
+let _edAberto=false,_edSujo=false;
+function atualizarStatusEd(){ const st=$('#ed-status'); if(!st) return; st.textContent=_edSujo?'● Alterações não salvas':'Nenhuma alteração'; st.classList.toggle('sujo',_edSujo); }
+function mostrarModal(html){ _edAberto=false; _edSujo=false; $('#modal-conteudo').classList.remove('ed'); $('#modal-conteudo').innerHTML=`<button class="fechar" onclick="pedirFechar()" aria-label="Fechar">×</button>`+html; $('#modal-bg').classList.remove('hidden'); }
+function mostrarModalEd(html){   // editores: prévia na lateral; protegidos contra fechar sem querer
+  mostrarModal(html); const r=$('#modal-conteudo'); r.classList.add('ed'); _edAberto=true; _edSujo=false;
+  r.oninput=r.onchange=ev=>{ if(ev.target&&ev.target.id==='pv-nome') return; _edSujo=true; atualizarStatusEd(); };
+}
+function pedirFechar(){ if(_edAberto&&_edSujo&&!confirm('Você tem alterações que ainda não foram salvas.\n\nFechar mesmo assim e perder o que mudou?')) return; fecharModal(); }
+function fecharModal(){ $('#modal-bg').classList.add('hidden'); $('#modal-conteudo').classList.remove('ed'); $('#modal-conteudo').innerHTML=''; _edAberto=false; _edSujo=false; _pvB=null; }
+window.fecharModal=fecharModal; window.pedirFechar=pedirFechar;
+/* clicar fora NÃO fecha editores; nos demais avisos só fecha se o clique começou e terminou fora (soltar o mouse fora ao selecionar texto não fecha) */
+let _bgDown=false;
+$('#modal-bg').addEventListener('pointerdown',e=>{ _bgDown=(e.target.id==='modal-bg'); });
+$('#modal-bg').onclick=e=>{ if(e.target.id==='modal-bg' && _bgDown && !_edAberto) fecharModal(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#modal-bg').classList.contains('hidden')){ if(_edAberto) pedirFechar(); else fecharModal(); } });
+window.addEventListener('beforeunload',e=>{ if(_edAberto&&_edSujo){ e.preventDefault(); e.returnValue=''; } });
 
 /* ============================================================
    ADMIN: render
@@ -1404,11 +1534,11 @@ function renderAdmin(){
 }
 function atualizarArmazenamento(){
   const box=$('#armazenamento'); if(!box) return;
-  const kb=(tamanhoDB()/1024).toFixed(0);
-  box.className='aviso small '+(kb>3500?'alerta':'info');
-  box.innerHTML=`Uso atual dos cadastros: <b>${kb} KB</b> de ~5.000 KB (limite do navegador). `+
-    (kb>3500?'Está perto do limite — reduza imagens ou use backup.':'')+
-    ` <br>As imagens grandes são automaticamente redimensionadas ao importar. Para uso comercial intenso, veja “Limitações” na Ajuda.`;
+  const mb=tamanhoDB()/1048576;
+  box.className='aviso small '+(mb>15?'alerta':'info');
+  box.innerHTML=`Tamanho do catálogo: <b>${mb.toFixed(1)} MB</b>. O modo editor guarda muito mais que isso, mas o catálogo vai dentro do <code>index.html</code> publicado: quanto maior, mais devagar o site abre para a equipe. `+
+    (mb>15?'<b>Está grande</b> — prefira imagens menores e exclua modelos que não usa mais.':'Até ~15 MB funciona bem.')+
+    ` <br>As imagens grandes são automaticamente redimensionadas ao importar.`;
 }
 function renderTurmas(){
   const c=$('#turmas-lista'); c.innerHTML='';
@@ -1467,8 +1597,8 @@ function opcoesFontes(sel){ return `<option value="">Fonte padrão (sistema)</op
 function pvNum0(sel,fallback){ const v=parseFloat($(sel).value); return (isFinite(v)&&v>=0)?v:fallback; }
 function pvNumS(sel,fallback){ const v=parseFloat($(sel).value); return isFinite(v)?v:fallback; }   // aceita negativos
 /* mede a parte visível (não transparente / não branca) da imagem e devolve quanto aproximar o nome (mm) */
-function medirAfastamento(url,prinW,pos,px,tipo){ return medirBox(url).then(box=>{
-  const K=KIT[tipo||'caderno'], Lw=K.w, boxW=Math.min(prinW, Lw*0.5), boxH=K.h-1, sc=Math.min(boxW/box.iw, boxH/box.ih), off=(boxW-box.iw*sc)/2;
+function medirAfastamento(url,prinW,pos,px,tipo,esc100){ return medirBox(url).then(box=>{
+  const K=KIT[tipo||'caderno'], Lw=K.w, e=(esc100||100)/100, boxW=Math.min(prinW, Lw*0.5)*e, boxH=(K.h-1)*e, sc=Math.min(boxW/box.iw, boxH/box.ih), off=(boxW-box.iw*sc)/2;
   const dir=(pos==='dir'), b0=dir?(Lw-0.6-boxW):0.6, cl0=b0+off+box.x0*sc, cr0=b0+off+(box.x1+1)*sc, M=0.8;
   const dx = dir ? (Lw-M)-cr0 : M-cl0;                       // encosta a figura a ~0,8 mm do canto
   const af = dir ? (Lw-(cl0+dx)+1.0)-(boxW+0.2+px) : (cr0+dx+1.0)-(boxW+0.2+px);   // nome a ~1 mm da figura
@@ -1500,11 +1630,11 @@ function pvAtualizar(tipo, coletar){
   const nome=($('#pv-nome').value||'').trim();
   const turma=turmaAtual()||'1º ANO';
   const nomeTxt=d.upper?nome.toLocaleUpperCase('pt-BR'):nome;
-  box.innerHTML=''; let overflow=false;
+  box.innerHTML=''; let overflow=false, figAv='';
   if(tipo==='B'){
     const C=KIT.caderno, L=KIT.lapis, famN=nomeFonteCss(d.fonteNome), famT=nomeFonteCss(d.fonteTurma);
-    const a=document.createElement('div'); a.className='small muted'; a.textContent='Etiqueta de caderno (nome + turma)';
-    const b=document.createElement('div'); b.className='small muted'; b.textContent=d.turmaLapis?'Etiqueta de lápis (nome + turma)':'Etiqueta de lápis (só nome)';
+    const a=document.createElement('div'); a.className='pv-rot'; a.textContent='📓 Caderno (nome + turma)';
+    const b=document.createElement('div'); b.className='pv-rot'; b.textContent=d.turmaLapis?'✏️ Lápis (nome + turma)':'✏️ Lápis (só nome)';
     const c1=pvCaixa(C.w,C.h), c2=pvCaixa(L.w,L.h);
     const s1=novaFolha(C.w,C.h), s2=novaFolha(L.w,L.h);
     for(const s of [s1,s2]){ s.style.background='transparent'; s.style.boxShadow='none'; s.style.overflow='visible'; s.style.transformOrigin='top left'; }
@@ -1512,7 +1642,20 @@ function pvAtualizar(tipo, coletar){
     overflow = etiquetaB(nome,turma,d,'caderno',C.w,C.h,0,0,famN,famT,{}); s1.appendChild(_lastLabel);
     overflow = etiquetaB(nome,turma,d,'lapis',L.w,L.h,0,0,famN,famT,{}) || overflow; s2.appendChild(_lastLabel);
     c1.cx.appendChild(s1); c2.cx.appendChild(s2); pvContorno(c1.cx,c1.esc_,0); pvContorno(c2.cx,c2.esc_,0);
-    box.append(a,c1.cx,b,c2.cx);
+    const w1=document.createElement('div'); w1.className='pv-item'; w1.append(a,c1.cx);
+    const w2=document.createElement('div'); w2.className='pv-item'; w2.append(b,c2.cx);
+    box.append(w1,w2);
+    if(_pvB){
+      const al=_pvB.alvo();
+      a.classList.toggle('sel',al==='caderno'); b.classList.toggle('sel',al==='lapis'); c1.cx.classList.toggle('sel',al==='caderno'); c2.cx.classList.toggle('sel',al==='lapis');
+      a.onclick=()=>_pvB.pick('caderno'); b.onclick=()=>_pvB.pick('lapis');
+      c1.cx.addEventListener('pointerdown',()=>{ if(_pvB&&_pvB.alvo()!=='caderno') _pvB.pick('caderno'); });
+      c2.cx.addEventListener('pointerdown',()=>{ if(_pvB&&_pvB.alvo()!=='lapis') _pvB.pick('lapis'); });
+      pvOverlays(c1,'caderno',C,d); pvOverlays(c2,'lapis',L,d);
+    }
+    const gC=geoB(d,'caderno',C.w,C.h,turma), gL=geoB(d,'lapis',L.w,L.h,turma), fm=v=>(Math.round(v*10)/10).toString().replace('.',',');
+    if(gC.sobra) figAv+=`<div class="pv-aviso-fig">⚠️ <b>Caderno:</b> a figura passa da borda da etiqueta em ${fm(gC.sobra)} mm. Na folha ela pode encostar nas vizinhas ou ser cortada na borda do papel.</div>`;
+    if(gL.sobra) figAv+=`<div class="pv-aviso-fig">⚠️ <b>Lápis:</b> a figura passa da borda da etiqueta em ${fm(gL.sobra)} mm. Na folha ela pode encostar nas vizinhas ou ser cortada na borda do papel.</div>`;
   }else{
     const G=gridA(); const w=G.label.w+2, h_=G.label.h+2;
     const c=pvCaixa(w,h_);
@@ -1524,7 +1667,7 @@ function pvAtualizar(tipo, coletar){
     const a=document.createElement('div'); a.className='small muted'; a.textContent='Etiqueta Pimaco 6187 (44,4 × 12,7 mm), uma das 80';
     box.append(a,c.cx);
   }
-  $('#pv-aviso').innerHTML = overflow ? '⚠️ <b>Nome longo:</b> chegou ao tamanho mínimo e ainda ficou apertado.' : '';
+  $('#pv-aviso').innerHTML = (overflow ? '⚠️ <b>Nome longo:</b> chegou ao tamanho mínimo e ainda ficou apertado.' : '')+figAv;
 }
 function pvLigar(tipo, coletar){
   const raiz=$('#modal-conteudo'); const upd=()=>pvAtualizar(tipo,coletar);
@@ -1574,7 +1717,7 @@ function editarEstilo(id){
       </div>
       <div class="small muted">Margem = distância mínima entre o texto e a borda da etiqueta. Aumente para o nome nunca encostar.</div>
     </div>
-    <div class="barra-acoes"><button class="btn primario" id="e-salvar">Salvar</button><button class="btn contorno" onclick="fecharModal()">Cancelar</button></div>`);
+    <div class="barra-acoes"><button class="btn primario" id="e-salvar">Salvar</button><button class="btn contorno" onclick="pedirFechar()">Cancelar</button></div>`);
   $('#e-align').value=s.align; $('#e-bgtipo').value=s.bgTipo; $('#e-bold').value=s.boldNome?'1':'0';
   $('#e-upper').value=s.upper?'1':'0'; $('#e-mt').value=s.mostrarTurma?'1':'0'; $('#e-tpos').value=s.turmaPos;
   const coletar=()=>({ nome:$('#e-nome').value, align:$('#e-align').value, bgTipo:$('#e-bgtipo').value,
@@ -1605,94 +1748,168 @@ function renderModelos(){
   });
 }
 $('#btn-novo-modelo').onclick=()=>{ const m={id:uid(),nome:'Novo modelo',imgPrin:'',imgSec:'',prinW:28,prinPos:'esq',secW:16,secIn:{caderno:false,lapis:false},bgTipo:'solido',bg1:'#ffe8d6',bg2:'#ffd3b6',ang:90,corTexto:'#7a3b00',fonteNome:(DB.fontes[0]?DB.fontes[0].id:''),boldNome:true,upper:true,tamNomeCad:9,tamNomeLap:7.5,tamMin:4.5,fonteTurma:(DB.fontes[0]?DB.fontes[0].id:''),tamTurma:6,align:'center',raio:2}; DB.modelos.push(m); salvarDB(); editarModelo(m.id); };
+/* ---- arrastar figura/nome na prévia do editor de modelo (Formato B) ---- */
+let _pvB=null;   // preenchido por editarModelo: {alvo(), pick(t), set(id,v), efetivo(t), val(id)}
+function pvOverlays(c,tipo,K,d){
+  const B=_pvB; if(!B||B.alvo()!==tipo) return;
+  const e=c.esc_*MM;                                   // px de tela por mm
+  const G=geoB(d,tipo,K.w,K.h,turmaAtual()||'1º ANO');
+  const r1=v=>Math.round(v*10)/10;
+  const mk=(r,cls,tip)=>{ const el=document.createElement('div'); el.className='pv-h '+cls; el.title=tip;
+    el.style.cssText=`left:${r.x*e}px;top:${r.y*e}px;width:${Math.max(6,r.w*e)}px;height:${Math.max(6,r.h*e)}px`; c.cx.appendChild(el); return el; };
+  const arrastar=(el,iniciar)=>el.addEventListener('pointerdown',ev=>{
+    ev.preventDefault(); ev.stopPropagation(); el.classList.add('on');
+    const x0=ev.clientX,y0=ev.clientY, ctx=iniciar(); let raf=0,ult=null;
+    const mv=m=>{ ult=m; if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; ctx.mover((ult.clientX-x0)/e,(ult.clientY-y0)/e); }); };
+    const up=()=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); };
+    window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+  });
+  /* ajusta o campo e, se a trava do app limitou o valor, devolve o valor real ao campo */
+  const mover=(campo,v,chave,tipoG)=>{ B.set(campo,r1(v)); const g=B.efetivo(tipoG); if(chave&&Math.abs(g[chave]-r1(v))>0.05) B.set(campo,r1(g[chave])); };
+  // nome
+  const t=mk({x:G.leftRes,y:Math.max(0,G.txtDy),w:K.w-G.leftRes-G.rightRes,h:K.h-Math.abs(G.txtDy)},'txt','Arraste para mover o nome');
+  arrastar(t,()=>{ const x0=B.val('m-txtdx'), y0=G.txtDy;
+    return {mover:(dx,dy)=>{ mover('m-txtdx',x0+dx,null,tipo); mover('m-txtdy',y0+dy,'txtDy',tipo); }}; });
+  // imagens
+  const img=(r,idDx,idDy,idEsc,chaveDx,x0,y0,tip,vis)=>{
+    const el=mk(vis||r,'img',tip);
+    arrastar(el,()=>({mover:(dx,dy)=>{ mover(idDx,x0+dx,chaveDx,tipo); mover(idDy,y0+dy,null,tipo); }}));
+    const al=document.createElement('div'); al.className='al'; al.title='Arraste para mudar o tamanho'; el.appendChild(al);
+    arrastar(al,()=>{ const e0=B.val(idEsc)||100, h0=Math.max(4,(vis||r).h);
+      return {mover:(dx,dy)=>{ const f=1+((dx+dy)/2)/h0; B.set(idEsc,Math.max(10,Math.min(300,Math.round(e0*f)))); }}; });
+  };
+  if(G.prim) img(G.prim,'m-imgdx','m-imgdy','m-prinesc','imgDx',G.imgDx,G.imgDy,'Arraste para mover a figura',G.prim.vis);
+  if(G.sec)  img(G.sec,'m-secdx','m-secdy','m-secesc',null,B.val('m-secdx'),B.val('m-secdy'),'Arraste para mover a 2ª imagem',null);
+}
+
 function editarModelo(id){
   const m=DB.modelos.find(x=>x.id===id); if(!m) return;
-  mostrarModalEd(`<h2>Editar modelo (Formato B)</h2>
-    ${htmlPreviaEd()}
-    <div class="row2">
-      <div class="campo"><label>Nome interno</label><input id="m-nome" value="${esc(m.nome)}"></div>
-      <div class="campo"><label>Alinhamento do nome</label><select id="m-align"><option value="center">Centro</option><option value="left">Esquerda</option><option value="right">Direita</option></select></div>
+  const fld=(rot,ctl,dica,cls)=>`<div class="campo ${cls||''}"><label>${rot}</label>${ctl}${dica?`<div class="dica">${dica}</div>`:''}</div>`;
+  const sli=(id,rot,min,max,step,val,un,dica,cls)=>fld(rot,`<div class="slin"><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${rot}"><span class="nm"><input type="number" id="${id}" step="${step}" value="${val}"><i>${un}</i></span></div>`,dica,cls);
+  const seg=(id,ops)=>`<select id="${id}" class="oculto">${ops.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select><div class="seg" data-for="${id}">${ops.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+  const nv=(v,d)=>(v!=null&&isFinite(+v))?+v:d;
+  const SIMNAO=[['1','Sim'],['0','Não']];
+  mostrarModalEd(`
+   <div class="ed-col">
+    <div class="ed-topo">
+      <span class="sup">Editar modelo · Formato B</span>
+      <label class="nome-edit"><span class="ico">✎</span><input id="m-nome" value="${esc(m.nome)}" maxlength="60" placeholder="Nome do modelo (ex.: Stitch)" aria-label="Nome do modelo" autocomplete="off"></label>
+      <span class="dica">É o nome que aparece na galeria de modelos. Clique e digite à vontade — nada fecha sozinho.</span>
     </div>
-    <div class="sub-sec"><h3>Imagem principal</h3>
-      <div class="row3">
-        <div class="campo"><label>Arquivo</label><button class="btn contorno pequeno" id="m-prin-b">Trocar imagem</button></div>
-        <div class="campo"><label>Largura (mm)</label><input type="number" id="m-prinw" step="0.5" value="${m.prinW}"></div>
-        <div class="campo"><label>Posição</label><select id="m-prinpos"><option value="esq">Esquerda</option><option value="dir">Direita</option></select></div>
-      </div>
-      <div id="m-prin-prev" class="small muted">${m.imgPrin?'✔ imagem definida':'sem imagem'}</div>
+    <div class="abas" role="tablist">
+      <button type="button" data-aba="img" class="on">🖼 Imagens</button>
+      <button type="button" data-aba="txt">Aa Nome e texto</button>
+      <button type="button" data-aba="bg">🎨 Fundo</button>
     </div>
-    <div class="sub-sec"><h3>Imagem secundária (opcional)</h3>
-      <div class="row3">
-        <div class="campo"><label>Arquivo</label><button class="btn contorno pequeno" id="m-sec-b">Trocar imagem</button> <button class="btn contorno pequeno" id="m-sec-x">Remover</button></div>
-        <div class="campo"><label>Largura (mm)</label><input type="number" id="m-secw" step="0.5" value="${m.secW}"></div>
-        <div class="campo"><label>Aparece em</label><div class="inline"><label class="inline small"><input type="checkbox" id="m-sec-cad"> Caderno</label><label class="inline small"><input type="checkbox" id="m-sec-lap"> Lápis</label></div></div>
+    <div class="faixa-lap hidden" id="faixa-lap">✏️ Você está editando a etiqueta de <b>LÁPIS</b>. O que você não mudar aqui continua igual ao caderno; o que mudar fica marcado com ● “só no lápis”.</div>
+
+    <div class="aba-painel ativo" data-aba="img">
+      <div class="bloco"><h3>Imagem principal</h3>
+        <div class="imgrow">
+          <div class="thumb" id="m-prin-thumb"></div>
+          <div class="col"><button type="button" class="btn contorno pequeno" id="m-prin-b">Trocar imagem</button><span class="small muted" id="m-prin-prev"></span></div>
+          ${fld('Mostrar nesta etiqueta',seg('m-prinon',SIMNAO))}
+        </div>
+        ${fld('Lado',seg('m-prinpos',[['esq','◀ Esquerda'],['dir','Direita ▶']]))}
+        ${sli('m-prinesc','Tamanho',10,300,1,nv(m.prinEsc,100),'%','100% = ocupa toda a altura da etiqueta. Acima disso a figura passa da borda (aparece um aviso na prévia). Também dá para puxar a bolinha roxa na prévia.')}
+        ${sli('m-imgdx','Mover para os lados',-30,30,0.1,nv(m.prinDx,0),'mm','Negativo leva para a esquerda, positivo para a direita. A figura nunca sai da etiqueta de um lado a outro.')}
+        ${sli('m-imgdy','Mover para cima / baixo',-20,20,0.1,nv(m.prinDy,0),'mm','Negativo sobe, positivo desce.')}
+        ${sli('m-afasta','Espaço entre figura e nome',-10,15,0.1,nv(m.afastaImg,0),'mm','Negativo aproxima o nome da figura (ele nunca passa por cima dela); positivo afasta.')}
+        <div class="campo"><button type="button" class="btn contorno pequeno" id="m-ajustar">✨ Encostar a figura no canto e ajustar o nome</button></div>
+        <details class="mais"><summary>Mais opções</summary>
+          ${fld('Largura máxima da figura (mm)',`<input type="number" id="m-prinw" step="0.5" value="${m.prinW}">`,'Só limita figuras muito largas. Para aumentar ou diminuir, use o Tamanho acima.')}
+        </details>
       </div>
-      <div id="m-sec-prev" class="small muted">${m.imgSec?'✔ imagem secundária definida':'sem imagem secundária'}</div>
-      <div class="small muted">A secundária nunca é descartada nem sobrepõe o nome; o espaço do nome já desconta as duas imagens.</div>
+      <div class="bloco" id="bloco-sec"><h3>Segunda imagem (opcional)</h3>
+        <div class="imgrow">
+          <div class="thumb" id="m-sec-thumb"></div>
+          <div class="col"><button type="button" class="btn contorno pequeno" id="m-sec-b">Adicionar / trocar imagem</button><button type="button" class="btn contorno pequeno" id="m-sec-x">Remover</button><span class="small muted" id="m-sec-prev"></span></div>
+          <div class="campo"><label>Aparece em</label><div class="chips"><label class="chip"><input type="checkbox" id="m-sec-cad"><span>📓 Caderno</span></label><label class="chip"><input type="checkbox" id="m-sec-lap"><span>✏️ Lápis</span></label></div></div>
+        </div>
+        <div class="sec-ctl">
+          ${fld('Lado',seg('m-secpos',[['esq','◀ Esquerda'],['dir','Direita ▶']]),'Se ficar do mesmo lado da imagem principal, ela se encaixa ao lado da principal.')}
+          ${sli('m-secesc','Tamanho',10,300,1,nv(m.secEsc,100),'%','100% = 72% da altura da etiqueta.')}
+          ${sli('m-secdx','Mover para os lados',-30,30,0.1,nv(m.secDx,0),'mm','Se aproximar do nome, o nome recua para não encostar.')}
+          ${sli('m-secdy','Mover para cima / baixo',-20,20,0.1,nv(m.secDy,0),'mm','')}
+          <details class="mais"><summary>Mais opções</summary>
+            ${fld('Largura máxima (mm)',`<input type="number" id="m-secw" step="0.5" value="${m.secW}">`,'')}
+          </details>
+        </div>
+      </div>
     </div>
-    <div class="sub-sec"><h3>Fundo e texto</h3>
-      <div class="row3">
-        <div class="campo"><label>Fundo</label><select id="m-bgtipo"><option value="nenhum">Sem fundo (transparente)</option><option value="solido">Sólido</option><option value="degrade">Degradê</option></select></div>
-        <div class="campo"><label>Cor 1</label><input type="color" id="m-bg1" value="${m.bg1}"></div>
-        <div class="campo"><label>Cor 2</label><input type="color" id="m-bg2" value="${m.bg2}"></div>
+
+    <div class="aba-painel" data-aba="txt">
+      <div class="bloco"><h3>Nome</h3>
+        ${fld('Alinhamento',seg('m-align',[['left','⬅ Esquerda'],['center','↔ Centro'],['right','Direita ➡']]))}
+        ${fld('Fonte',`<select id="m-fonte">${opcoesFontes(m.fonteNome)}</select>`)}
+        <div class="row2">
+          ${fld('Negrito',seg('m-bold',SIMNAO))}
+          ${fld('MAIÚSCULAS',seg('m-upper',SIMNAO))}
+        </div>
+        ${fld('Cor do texto',`<input type="color" id="m-cor" value="${m.corTexto}">`)}
+        ${sli('m-tcad','Tamanho do nome — caderno',3,24,0.5,nv(m.tamNomeCad,9),'pt','O app diminui sozinho se o nome for comprido, até o tamanho mínimo.','so-cad')}
+        ${sli('m-tlap','Tamanho do nome — lápis',3,24,0.5,nv(m.tamNomeLap,7.5),'pt','O app diminui sozinho se o nome for comprido, até o tamanho mínimo.','so-lap')}
+        ${sli('m-min','Tamanho mínimo do nome',2,12,0.5,nv(m.tamMin,4.5),'pt','Nomes muito longos nunca ficam menores que isto.')}
       </div>
-      <div class="row3">
-        <div class="campo"><label>Cor do texto</label><input type="color" id="m-cor" value="${m.corTexto}"></div>
-        <div class="campo"><label>Fonte nome</label><select id="m-fonte">${opcoesFontes(m.fonteNome)}</select></div>
-        <div class="campo"><label>Negrito</label><select id="m-bold"><option value="1">Sim</option><option value="0">Não</option></select></div>
+      <div class="bloco"><h3>Turma</h3>
+        ${fld('Mostrar a turma no lápis',seg('m-tlapis',SIMNAO),'No caderno a turma aparece sempre (embaixo do nome).')}
+        ${fld('Fonte da turma',`<select id="m-fturma">${opcoesFontes(m.fonteTurma)}</select>`)}
+        ${sli('m-tt','Tamanho da turma',3,16,0.5,nv(m.tamTurma,6),'pt','')}
       </div>
-      <div class="row3">
-        <div class="campo"><label>Tam. nome caderno (pt)</label><input type="number" id="m-tcad" step="0.5" value="${m.tamNomeCad}"></div>
-        <div class="campo"><label>Tam. nome lápis (pt)</label><input type="number" id="m-tlap" step="0.5" value="${m.tamNomeLap}"></div>
-        <div class="campo"><label>Tam. mínimo (pt)</label><input type="number" id="m-min" step="0.5" value="${m.tamMin}"></div>
+      <div class="bloco"><h3>Posição e margens do texto</h3>
+        ${sli('m-txtdx','Mover o nome para os lados',-25,25,0.1,nv(m.txtDx,0),'mm','Positivo empurra para a direita, negativo para a esquerda. Dá para arrastar o nome na prévia.')}
+        ${sli('m-txtdy','Mover o nome para cima / baixo',-6,6,0.1,nv(m.txtDy,0),'mm','Negativo sobe, positivo desce (a letra se ajusta para não cortar).')}
+        ${sli('m-padx','Margem lateral',0,6,0.1,nv(m.padX,0.8),'mm','Distância mínima entre o nome e a borda ou as figuras.')}
+        ${sli('m-pady','Margem vertical',0,5,0.1,nv(m.padY,0.5),'mm','')}
       </div>
-      <div class="row3">
-        <div class="campo"><label>MAIÚSCULAS</label><select id="m-upper"><option value="1">Sim</option><option value="0">Não</option></select></div>
-        <div class="campo"><label>Tam. turma (pt)</label><input type="number" id="m-tt" step="0.5" value="${m.tamTurma}"></div>
-        <div class="campo"><label>Raio cantos (mm)</label><input type="number" id="m-raio" step="0.1" value="${m.raio}"></div>
-      </div>
-      <div class="row3">
-        <div class="campo"><label>Margem lateral (mm)</label><input type="number" id="m-padx" step="0.1" min="0" value="${m.padX!=null?m.padX:0.8}"></div>
-        <div class="campo"><label>Margem vertical (mm)</label><input type="number" id="m-pady" step="0.1" min="0" value="${m.padY!=null?m.padY:0.5}"></div>
-        <div class="campo"><label>Turma no lápis</label><select id="m-tlapis"><option value="0">Não</option><option value="1">Sim</option></select></div>
-      </div>
-      <div class="small muted">Margem = distância mínima entre o texto e a borda da etiqueta (e das imagens). Aumente para o nome nunca encostar.</div>
-      <div class="row3">
-        <div class="campo"><label>Espaço imagem ↔ nome (mm)</label><input type="number" id="m-afasta" step="0.5" value="${m.afastaImg!=null?m.afastaImg:0}"></div>
-        <div class="campo"><label>Mover texto (mm)</label><input type="number" id="m-txtdx" step="0.5" value="${m.txtDx!=null?m.txtDx:0}"></div>
-        <div class="campo"><label>&nbsp;</label><button type="button" class="btn contorno" id="m-ajustar">Ajustar à imagem</button></div>
-      </div>
-      <div class="row3">
-        <div class="campo"><label>Mover imagem ←/→ (mm)</label><input type="number" id="m-imgdx" step="0.5" value="${m.prinDx!=null?m.prinDx:0}"></div>
-        <div class="campo"><label>Mover imagem ↑/↓ (mm)</label><input type="number" id="m-imgdy" step="0.5" value="${m.prinDy!=null?m.prinDy:0}"></div>
-        <div class="campo"><label>Mover texto ↑/↓ (mm)</label><input type="number" id="m-txtdy" step="0.5" value="${m.txtDy!=null?m.txtDy:0}"></div>
-      </div>
-      <div class="small muted">Mover texto ↑/↓: negativo sobe o nome, positivo desce (o tamanho da letra se ajusta para não cortar). Mover imagem: valor <b>negativo leva a figura para a esquerda</b> (encostar no canto), positivo para a direita; no vertical, negativo sobe e positivo desce. A figura nunca sai da etiqueta.</div>
-      <div class="small muted">Espaço imagem ↔ nome: <b>valor negativo aproxima</b> o nome da imagem (ex.: −4), positivo afasta. O nome <b>nunca passa por cima da figura</b>: o app limita a aproximação automaticamente. "Mover texto": + empurra o nome p/ a direita, − p/ a esquerda. "Ajustar à imagem" mede a parte visível da figura, encosta ela no canto e aproxima o nome automaticamente.</div>
-      <div class="campo"><label>Fonte da turma</label><select id="m-fturma">${opcoesFontes(m.fonteTurma)}</select></div>
     </div>
-    <div class="barra-acoes"><button class="btn primario" id="m-salvar">Salvar</button><button class="btn contorno" onclick="fecharModal()">Cancelar</button></div>`);
-  $('.previa-ed').insertAdjacentHTML('beforeend',`<div class="pv-alvo" style="margin-top:8px;padding-top:8px;border-top:1px solid #dde3ee;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <label style="font-weight:700">Ajustando:</label>
-      <select id="m-alvo"><option value="caderno">Etiqueta de CADERNO</option><option value="lapis">Etiqueta de LÁPIS</option></select>
-      <span class="small muted" id="m-alvo-st"></span>
-      <button type="button" class="btn contorno" id="m-alvo-igual" style="padding:2px 8px">Igualar lápis ao caderno</button>
+
+    <div class="aba-painel" data-aba="bg">
+      <div class="bloco"><h3>Fundo da etiqueta</h3>
+        ${fld('Tipo',seg('m-bgtipo',[['nenhum','Transparente'],['solido','Cor única'],['degrade','Degradê']]),'“Transparente” imprime só a figura e o nome (a Cricut corta em volta).')}
+        <div class="row2" id="bg-cores">
+          ${fld('Cor 1',`<input type="color" id="m-bg1" value="${m.bg1}">`)}
+          <div id="bg-cor2">${fld('Cor 2 (degradê)',`<input type="color" id="m-bg2" value="${m.bg2}">`)}</div>
+        </div>
+        ${sli('m-raio','Cantos arredondados',0,8,0.1,nv(m.raio,1.6),'mm','0 = cantos retos.')}
+      </div>
     </div>
-    <div class="small muted">Escolha acima qual etiqueta editar. O <b>lápis segue o caderno</b> em tudo, até você mudar um campo estando em "Lápis": só esse campo passa a ser próprio (marcado com ●), e o ↺ devolve ao caderno. Os tamanhos do nome já são separados (caderno / lápis).</div>`);
-  $('#m-align').value=m.align; $('#m-prinpos').value=m.prinPos; $('#m-bgtipo').value=m.bgTipo;
+
+    <div class="ed-rodape">
+      <span class="st" id="ed-status">Nenhuma alteração</span>
+      <button type="button" class="btn contorno" id="m-cancelar">Cancelar</button>
+      <button type="button" class="btn primario" id="m-salvar">💾 Salvar modelo</button>
+    </div>
+   </div>
+   ${htmlPreviaEd()}`);
+  const raiz=$('#modal-conteudo');
+  $('.previa-ed').insertAdjacentHTML('afterbegin',`<div class="seg alvo-seg" id="alvo-seg"><button type="button" data-v="caderno">📓 Caderno</button><button type="button" data-v="lapis">✏️ Lápis</button></div>`);
+  $('.previa-ed').insertAdjacentHTML('beforeend',`<div class="pv-dica" id="m-alvo-st"></div>
+    <button type="button" class="btn contorno pequeno" id="m-alvo-igual" style="margin-top:6px">↺ Igualar lápis ao caderno</button>
+    <div class="pv-dica">💡 Clique em uma etiqueta para escolher qual editar. Na etiqueta escolhida, <b>arraste</b> a figura ou o nome; passe o mouse sobre a figura e puxe a bolinha roxa para mudar o tamanho.</div>`);
+  $('#m-align').value=m.align||'center'; $('#m-prinpos').value=m.prinPos||'esq'; $('#m-bgtipo').value=m.bgTipo||'solido';
   $('#m-bold').value=m.boldNome?'1':'0'; $('#m-upper').value=m.upper?'1':'0'; $('#m-tlapis').value=m.turmaLapis?'1':'0';
+  $('#m-prinon').value=m.prinOn===false?'0':'1'; $('#m-secpos').value=(m.secPos==='esq')?'esq':'dir';
   $('#m-sec-cad').checked=!!(m.secIn&&m.secIn.caderno); $('#m-sec-lap').checked=!!(m.secIn&&m.secIn.lapis);
   let imgP=m.imgPrin, imgS=m.imgSec;
   let atualizarPv=()=>{};
-  $('#m-prin-b').onclick=async()=>{ const u=await pickImagem(); if(u){ imgP=u; $('#m-prin-prev').textContent='✔ nova imagem carregada'; atualizarPv(); } };
-  $('#m-sec-b').onclick=async()=>{ const u=await pickImagem(); if(u){ imgS=u; $('#m-sec-prev').textContent='✔ nova imagem secundária carregada'; atualizarPv(); } };
-  $('#m-sec-x').onclick=()=>{ imgS=''; $('#m-sec-prev').textContent='removida'; atualizarPv(); };
+  const thumbs=()=>{
+    $('#m-prin-thumb').innerHTML=imgP?`<img src="${imgP}" alt="">`:'sem imagem';
+    $('#m-sec-thumb').innerHTML=imgS?`<img src="${imgS}" alt="">`:'sem imagem';
+    $('#m-prin-prev').textContent=imgP?'':'Adicione uma imagem do personagem.';
+    $('#m-sec-prev').textContent=imgS?'':'Opcional: um segundo desenho (ex.: lápis, estrela).';
+    $('#bloco-sec').classList.toggle('semimg',!imgS);
+  };
+  $('#m-prin-b').onclick=async()=>{ const u=await pickImagem(); if(u){ imgP=u; thumbs(); _edSujo=true; atualizarStatusEd(); atualizarPv(); } };
+  $('#m-sec-b').onclick=async()=>{ const u=await pickImagem(); if(u){ imgS=u; if(!$('#m-sec-cad').checked&&!$('#m-sec-lap').checked){ $('#m-sec-cad').checked=true; $('#m-sec-lap').checked=true; } thumbs(); _edSujo=true; atualizarStatusEd(); atualizarPv(); } };
+  $('#m-sec-x').onclick=()=>{ imgS=''; thumbs(); _edSujo=true; atualizarStatusEd(); atualizarPv(); };
   const coletarBase=()=>({ nome:$('#m-nome').value, secIn:{caderno:$('#m-sec-cad').checked,lapis:$('#m-sec-lap').checked},
     tamNomeCad:pvNum('#m-tcad',m.tamNomeCad), tamNomeLap:pvNum('#m-tlap',m.tamNomeLap), imgPrin:imgP, imgSec:imgS,
     turmaLapis:$('#m-tlapis').value==='1' });
   /* Campos que podem ser diferentes entre caderno e lápis. O caderno é a base; o lápis SEGUE o caderno em cada campo
      até você alterar esse campo estando em "Lápis" (só então vira ajuste próprio, guardado em m.lapisAj). */
-  const CAMPOS=[['align','#m-align','s'],['prinW','#m-prinw','p'],['prinPos','#m-prinpos','s'],['secW','#m-secw','p'],
+  const CAMPOS=[['align','#m-align','s'],['prinW','#m-prinw','p'],['prinPos','#m-prinpos','s'],['prinOn','#m-prinon','b'],['prinEsc','#m-prinesc','p'],
+    ['secW','#m-secw','p'],['secPos','#m-secpos','s'],['secEsc','#m-secesc','p'],['secDx','#m-secdx','n'],['secDy','#m-secdy','n'],
     ['bgTipo','#m-bgtipo','s'],['bg1','#m-bg1','s'],['bg2','#m-bg2','s'],['corTexto','#m-cor','s'],
     ['fonteNome','#m-fonte','s'],['fonteTurma','#m-fturma','s'],['boldNome','#m-bold','b'],['upper','#m-upper','b'],
     ['tamMin','#m-min','p'],['tamTurma','#m-tt','p'],['raio','#m-raio','p'],
@@ -1700,11 +1917,22 @@ function editarModelo(id){
     ['prinDx','#m-imgdx','n'],['prinDy','#m-imgdy','n']];
   const lerCampo=(c,fb)=>{ const el=$(c[1]); return c[2]==='s'?el.value : c[2]==='b'?el.value==='1' : c[2]==='p'?pvNum(c[1],fb) : c[2]==='z'?pvNum0(c[1],fb) : pvNumS(c[1],fb); };
   const escCampo=(c,v)=>{ $(c[1]).value = c[2]==='b'?(v?'1':'0'):v; };
+  /* valores iniciais dos campos novos (modelos antigos não os têm): vêm do padrão */
+  const padrao={prinOn:true,prinEsc:100,secEsc:100,secPos:'dir',secDx:0,secDy:0};
   let alvo='caderno'; const cad={}, lapOv={};
-  CAMPOS.forEach(c=>{ cad[c[0]]=lerCampo(c,m[c[0]]); if(m.lapisAj&&c[0] in m.lapisAj) lapOv[c[0]]=m.lapisAj[c[0]]; });
+  CAMPOS.forEach(c=>{ cad[c[0]]=lerCampo(c,m[c[0]]!=null?m[c[0]]:padrao[c[0]]); if(m.lapisAj&&c[0] in m.lapisAj) lapOv[c[0]]=m.lapisAj[c[0]]; });
   const rotulos={};
   CAMPOS.forEach(c=>{ const camp=$(c[1]).closest('.campo'), lab=camp&&camp.querySelector('label'); if(!lab) return;
     const tag=document.createElement('span'); tag.className='ovtag'; lab.appendChild(tag); rotulos[c[0]]={camp,tag}; });
+  const refrescar=()=>{
+    raiz.querySelectorAll('.seg[data-for]').forEach(sg=>{ const v=$('#'+sg.dataset.for).value; sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); });
+    raiz.querySelectorAll('.slin').forEach(sl=>{ const r=sl.querySelector('input[type=range]'), n=sl.querySelector('input[type=number]'); if(document.activeElement!==r) r.value=n.value; });
+    const bg=$('#m-bgtipo').value; $('#bg-cores').style.display=bg==='nenhum'?'none':''; $('#bg-cor2').style.display=bg==='degrade'?'':'none';
+    raiz.querySelectorAll('#alvo-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===alvo));
+    raiz.querySelectorAll('.so-cad').forEach(e=>e.style.display=alvo==='caderno'?'':'none');
+    raiz.querySelectorAll('.so-lap').forEach(e=>e.style.display=alvo==='lapis'?'':'none');
+    $('#faixa-lap').classList.toggle('hidden',alvo!=='lapis');
+  };
   const statusAlvo=()=>{ const n=Object.keys(lapOv).length;
     $('#m-alvo-st').textContent = n ? `O lápis tem ${n} ajuste${n>1?'s':''} próprio${n>1?'s':''}; o resto segue o caderno.` : 'O lápis segue o caderno em tudo.';
     $('#m-alvo-igual').style.display=n?'':'none'; };
@@ -1712,25 +1940,42 @@ function editarModelo(id){
     r.camp.classList.remove('proprio','herdado'); r.tag.textContent='';
     if(alvo!=='lapis') return;
     if(c[0] in lapOv){ r.camp.classList.add('proprio'); r.tag.innerHTML='● só no lápis <a role="button" tabindex="0">↺ voltar ao caderno</a>';
-      r.tag.querySelector('a').onclick=()=>{ delete lapOv[c[0]]; escCampo(c,cad[c[0]]); marcar(); statusAlvo(); atualizarPv(); }; }
-    else { r.camp.classList.add('herdado'); r.tag.textContent='= caderno'; } }); };
+      r.tag.querySelector('a').onclick=()=>{ delete lapOv[c[0]]; escCampo(c,cad[c[0]]); marcar(); statusAlvo(); atualizarPv(); _edSujo=true; atualizarStatusEd(); }; }
+    else { r.camp.classList.add('herdado'); r.tag.textContent='= caderno'; } }); refrescar(); };
   const registrar=k=>{ const c=CAMPOS.find(x=>x[0]===k); if(alvo==='caderno') cad[k]=lerCampo(c,cad[k]); else lapOv[k]=lerCampo(c,k in lapOv?lapOv[k]:cad[k]); };
   CAMPOS.forEach(c=>{ const h=()=>{ registrar(c[0]); marcar(); statusAlvo(); }; const el=$(c[1]); el.addEventListener('input',h); el.addEventListener('change',h); });
+  /* segmentos e controles deslizantes */
+  raiz.querySelectorAll('.seg[data-for]').forEach(sg=>{ const sel=$('#'+sg.dataset.for);
+    sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ sel.value=b.dataset.v; sel.dispatchEvent(new Event('change',{bubbles:true})); }); });
+  raiz.querySelectorAll('.slin').forEach(sl=>{ const r=sl.querySelector('input[type=range]'), n=sl.querySelector('input[type=number]');
+    r.addEventListener('input',()=>{ n.value=r.value; n.dispatchEvent(new Event('input',{bubbles:true})); });
+    n.addEventListener('input',()=>{ if(document.activeElement!==r) r.value=n.value; }); });
+  raiz.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{
+    raiz.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('on',x===b));
+    raiz.querySelectorAll('.aba-painel').forEach(p=>p.classList.toggle('ativo',p.dataset.aba===b.dataset.aba)); });
   const escreverTudo=()=>CAMPOS.forEach(c=>escCampo(c, alvo==='lapis'&&c[0] in lapOv ? lapOv[c[0]] : cad[c[0]]));
   const coletar=()=>({...coletarBase(),...cad,lapisAj:Object.keys(lapOv).length?{...lapOv}:undefined});
-  $('#m-alvo').onchange=()=>{ alvo=$('#m-alvo').value; escreverTudo(); marcar(); statusAlvo(); atualizarPv(); };
-  $('#m-alvo-igual').onclick=()=>{ Object.keys(lapOv).forEach(k=>delete lapOv[k]); if(alvo==='lapis') escreverTudo(); marcar(); statusAlvo(); atualizarPv(); };
-  statusAlvo();
+  const setAlvo=v=>{ if(alvo===v) return; alvo=v; escreverTudo(); marcar(); statusAlvo(); atualizarPv(); };
+  raiz.querySelectorAll('#alvo-seg button').forEach(b=>b.onclick=()=>setAlvo(b.dataset.v));
+  $('#m-alvo-igual').onclick=()=>{ Object.keys(lapOv).forEach(k=>delete lapOv[k]); if(alvo==='lapis') escreverTudo(); marcar(); statusAlvo(); atualizarPv(); _edSujo=true; atualizarStatusEd(); };
+  /* ponte com a prévia (arrastar) */
+  _pvB={ alvo:()=>alvo, pick:setAlvo,
+    set:(idc,v)=>{ const el=$('#'+idc); if(!el) return; el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); },
+    val:idc=>{ const v=parseFloat($('#'+idc).value); return isFinite(v)?v:0; },
+    efetivo:t=>{ const K=KIT[t]; return geoB({...m,...coletar()},t,K.w,K.h,turmaAtual()||'1º ANO'); } };
+  thumbs(); statusAlvo(); marcar();
+  $('#m-cancelar').onclick=pedirFechar;
   $('#m-salvar').onclick=()=>{
+    if(!$('#m-nome').value.trim()){ alert('Dê um nome ao modelo.'); $('#m-nome').focus(); return; }
     Object.assign(m,coletar()); if(!m.lapisAj) delete m.lapisAj;
-    salvarDB(); fecharModal(); renderModelos(); preencherEstilos(); gerar();
+    _pvB=null; salvarDB(); fecharModal(); renderModelos(); preencherEstilos(); gerar();
   };
   pvLigar('B',()=>({...m,...coletar()}));
   atualizarPv=()=>pvAtualizar('B',()=>({...m,...coletar()}));
   $('#m-ajustar').onclick=async()=>{
     if(!imgP){ alert('Este modelo não tem imagem principal.'); return; }
-    const v=await medirAfastamento(imgP,pvNum('#m-prinw',m.prinW),$('#m-prinpos').value,pvNum0('#m-padx',0.8),alvo);
-    $('#m-afasta').value=v.af; $('#m-imgdx').value=v.dx; registrar('afastaImg'); registrar('prinDx'); marcar(); statusAlvo(); atualizarPv();
+    const v=await medirAfastamento(imgP,pvNum('#m-prinw',m.prinW),$('#m-prinpos').value,pvNum0('#m-padx',0.8),alvo,pvNum('#m-prinesc',100));
+    $('#m-afasta').value=v.af; $('#m-imgdx').value=v.dx; registrar('afastaImg'); registrar('prinDx'); marcar(); statusAlvo(); atualizarPv(); _edSujo=true; atualizarStatusEd();
   };
 }
 function pickImagem(){ return new Promise(res=>{ const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.onchange=async()=>{ const f=i.files[0]; if(!f){res('');return;} res(await reduzirImagem(f)); }; i.click(); }); }
@@ -1883,8 +2128,10 @@ $('#btn-publicar').onclick=async()=>{
 /* ============================================================
    INIT
    ============================================================ */
+let _iniciando=false;
 async function init(){
-  carregarDB();
+  if(_iniciando) return; _iniciando=true;
+  await carregarDB();
   await registrarFontes();
   preencherTurmas(); preencherEstilos();
   $('#a-dx').value=DB.ajustes.A.dx; $('#a-dy').value=DB.ajustes.A.dy;
@@ -1974,7 +2221,12 @@ definido no estilo. A etiqueta <b>nunca</b> muda de tamanho. Se mesmo no mínimo
 <ul>
 <li>Espaçamento ajustável. O app mostra o <b>tamanho do bloco</b> e <b>avisa</b> se exceder o limite Imprimir e Cortar.</li>
 <li>Com 1 mm entre etiquetas e 3 mm entre blocos, o bloco fica ~152 × 230 mm.</li>
-<li><b>Modelos com duas imagens:</b> principal à esquerda e secundária à direita (ex.: coruja + lápis). A secundária não é descartada nem sobrepõe o nome; o espaço do nome desconta as duas.</li>
+<li><b>Modelos com duas imagens:</b> cada imagem tem <b>lado</b> (esquerda/direita), <b>tamanho</b> e <b>posição</b> próprios. A secundária não sobrepõe o nome; o espaço do nome desconta as duas.</li>
+<li><b>Editor de modelo (Administração → Modelos → Editar):</b> abas <b>Imagens</b>, <b>Nome e texto</b> e <b>Fundo</b>, com a prévia ao lado. Escolha <b>Caderno</b> ou <b>Lápis</b> no topo da prévia: o lápis segue o caderno, e só o que você mudar estando em “Lápis” fica diferente (marcado com ● “só no lápis”, com o botão ↺ para voltar ao caderno).</li>
+<li><b>Tamanho da imagem em %:</b> 100% = altura da etiqueta; pode passar disso (até 300%). Se a figura passar da borda, a prévia avisa; na folha ela pode encostar nas vizinhas ou ser cortada na borda do papel.</li>
+<li><b>Arrastar na prévia:</b> na etiqueta escolhida, arraste a figura ou o nome; a bolinha roxa no canto da figura muda o tamanho.</li>
+<li><b>Esconder a imagem só no lápis:</b> estando em “Lápis”, use “Mostrar nesta etiqueta: Não”.</li>
+<li>O editor <b>não fecha ao clicar fora</b>; se você tentar fechar com alterações não salvas, ele pergunta antes.</li>
 <li>Cada modelo guarda suas próprias cores, fontes e imagens — sem aparência genérica.</li>
 <li><b>Importação em lote:</b> um modelo por imagem (PNG/JPEG). Ajuste os padrões depois.</li>
 </ul>
@@ -2029,7 +2281,7 @@ trabalhoso e exige alinhamento cuidadoso. Para a maioria dos casos, o fluxo com 
 
 <h2>9. Limitações do armazenamento local</h2>
 <ul>
-<li>O navegador guarda cerca de <b>5 MB</b>. As imagens são <b>reduzidas automaticamente</b> (máx. ~520 px) ao importar.</li>
+<li>No modo editor o navegador guarda os cadastros num banco interno (IndexedDB), sem o limite de 5 MB. As imagens são <b>reduzidas automaticamente</b> (máx. ~520 px) ao importar.</li>
 <li>Para 20–50+ modelos com imagens, acompanhe o indicador de uso na Administração.</li>
 <li><b>Uso comercial / vários computadores:</b> para não depender de um único navegador, as opções são:
   <ul>
